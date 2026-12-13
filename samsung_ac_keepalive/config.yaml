@@ -1,0 +1,37 @@
+# https://contributors.home-assistant.io/apps/reference/configuration/
+name: "Samsung AC Keepalive"
+version: "1.0.0"
+slug: "samsung_ac_keepalive"
+description: "Local HTTP/HTTPS keepalive responder for legacy Samsung air conditioners"
+url: "https://github.com/ismaelrivas/ha-samsung-ac-keepalive/tree/main/samsung_ac_keepalive"
+arch:
+  - aarch64
+  - amd64
+startup: "services"
+boot: "auto"
+init: true
+apparmor: true
+image: "ghcr.io/ismaelrivas/samsung-ac-keepalive"
+ports:
+  80/tcp: 80
+  443/tcp: 443
+ports_description:
+  80/tcp: "HTTP keepalive endpoint (/OpenAPI/service/cerm/device/test)"
+  443/tcp: "HTTPS TLSv1.0+ keepalive and seedkey endpoint"
+options:
+  allowed_networks:
+    - "127.0.0.0/8"
+    - "10.0.0.0/8"
+    - "172.16.0.0/12"
+    - "192.168.0.0/16"
+  enable_tls_v1: true
+  seedkey_mode: "unauthorized_xml"
+  log_level: "warn"
+  log_requests: true
+schema:
+  allowed_networks:
+    - "str"
+  enable_tls_v1: "bool"
+  seedkey_mode: "list(unauthorized_xml|not_found)"
+  log_level: "list(info|notice|warn|error)"
+  log_requests: "bool"

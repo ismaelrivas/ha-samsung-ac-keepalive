@@ -1,0 +1,30 @@
+configuration:
+  allowed_networks:
+    name: Redes permitidas
+    description: >-
+      Lista de direcciones IP o rangos CIDR con permiso para acceder al
+      servidor (el resto recibira HTTP 403). Dejar vacio para permitir todo.
+  enable_tls_v1:
+    name: Habilitar TLS 1.0 / 1.1 heredado
+    description: >-
+      Permite conexiones TLS 1.0 y TLS 1.1 en el puerto 443 usando OpenSSL
+      SECLEVEL=0. Necesario para modulos Wi-Fi Samsung antiguos.
+  seedkey_mode:
+    name: Modo del endpoint seedkey
+    description: >-
+      Respuesta devuelta en /openapi/service/cerm/device/auth/seedkey.
+      "unauthorized_xml" devuelve el error XML oficial 2003 (HTTP 400), que
+      detiene los reintentos en firmware afectado; "not_found" devuelve HTTP 404.
+  log_level:
+    name: Nivel de registro de Nginx
+    description: >-
+      Detalle de los mensajes de diagnostico de Nginx. Usa "info" temporalmente
+      para depurar handshakes TLS y "warn" en uso normal.
+  log_requests:
+    name: Registrar peticiones HTTP/HTTPS
+    description: >-
+      Escribe una linea en el log por cada peticion entrante, incluyendo IP del
+      cliente, protocolo TLS, cabecera Host, ruta y codigo de respuesta.
+network:
+  80/tcp: Endpoint HTTP de keepalive (puerto 80)
+  443/tcp: Endpoint HTTPS TLSv1.0+ de keepalive y seedkey (puerto 443)

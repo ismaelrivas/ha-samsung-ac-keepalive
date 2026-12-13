@@ -1,0 +1,30 @@
+configuration:
+  allowed_networks:
+    name: Allowed networks
+    description: >-
+      List of IP addresses or CIDR ranges allowed to reach the responder
+      (all other client IPs receive HTTP 403). Leave empty to allow all clients.
+  enable_tls_v1:
+    name: Enable legacy TLS 1.0 / 1.1
+    description: >-
+      Allow TLS 1.0 and TLS 1.1 handshakes on port 443 using OpenSSL SECLEVEL=0.
+      Required by older Samsung Wi-Fi modules.
+  seedkey_mode:
+    name: Seedkey endpoint mode
+    description: >-
+      Response returned on /openapi/service/cerm/device/auth/seedkey.
+      "unauthorized_xml" returns Samsung XML error code 2003 (HTTP 400),
+      stopping retry loops on affected firmware; "not_found" returns HTTP 404.
+  log_level:
+    name: Nginx error log level
+    description: >-
+      Verbosity of Nginx diagnostics. Use "info" temporarily to debug TLS
+      handshake issues, and "warn" for normal operation.
+  log_requests:
+    name: Log HTTP/HTTPS requests
+    description: >-
+      Write an access log line for every incoming HTTP or HTTPS request,
+      including client IP, TLS protocol, Host header, path, and status code.
+network:
+  80/tcp: HTTP keepalive endpoint (port 80)
+  443/tcp: HTTPS TLSv1.0+ keepalive and seedkey endpoint (port 443)

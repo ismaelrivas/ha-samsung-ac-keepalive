@@ -1,0 +1,4 @@
+# https://contributors.home-assistant.io/apps/guides/repository/#create-the-repository
+name: "Samsung AC Keepalive"
+url: "https://github.com/ismaelrivas/ha-samsung-ac-keepalive"
+maintainer: "Ismael Rivas <49950192+ismaelrivas@users.noreply.github.com>"

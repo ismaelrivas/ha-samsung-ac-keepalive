@@ -1,0 +1,34 @@
+name: Builder
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "samsung_ac_keepalive/**"
+      - ".github/workflows/builder.yaml"
+      - ".github/workflows/build-app.yaml"
+  push:
+    branches:
+      - main
+    paths:
+      - "samsung_ac_keepalive/**"
+      - ".github/workflows/builder.yaml"
+      - ".github/workflows/build-app.yaml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-app:
+    name: Build samsung_ac_keepalive
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
+    uses: ./.github/workflows/build-app.yaml
+    with:
+      app: samsung_ac_keepalive
+      publish: ${{ github.event_name != 'pull_request' && github.repository == 'ismaelrivas/ha-samsung-ac-keepalive' }}
+    secrets: inherit
