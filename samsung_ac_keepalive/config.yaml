@@ -8,9 +8,6 @@ arch:
   - aarch64
   - amd64
 startup: "services"
-boot: "auto"
-init: true
-apparmor: true
 image: "ghcr.io/ismaelrivas/samsung-ac-keepalive"
 ports:
   80/tcp: 80

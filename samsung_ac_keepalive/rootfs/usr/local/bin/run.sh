@@ -30,7 +30,7 @@ else
     LOG_LEVEL="${LOG_LEVEL:-warn}"
     LOG_REQUESTS="${LOG_REQUESTS:-true}"
     if [ "${ALLOWED_NETWORKS+set}" = "set" ]; then
-        RAW_NETWORKS="$(printf '%s\n' "${ALLOWED_NETWORKS}" | tr ', ' '\n\n')"
+        RAW_NETWORKS="$(printf '%s\n' "${ALLOWED_NETWORKS}" | tr ',' '\n' | tr ' ' '\n')"
     else
         RAW_NETWORKS="127.0.0.0/8
 10.0.0.0/8
