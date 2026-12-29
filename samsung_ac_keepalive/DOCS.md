@@ -49,7 +49,7 @@ Point the `*.samsungsmartappliance.com` hostnames queried by your AC to the **LA
 
 ### AdGuard Home (Custom filtering rules)
 
-Replace `<AC_IP>` with your AC's IP address and `<HA_HOST_IP>` with your Home Assistant / Docker host IP:
+Add these rules under **Filters -> Custom filtering rules** (do **not** use *DNS rewrites*, because *DNS rewrites* does not support `$client=` per-client scoping). Replace `<AC_IP>` with your AC's IP address and `<HA_HOST_IP>` with your Home Assistant / Docker host IP:
 
 ```text
 ||device-auth.samsungsmartappliance.com^$client='<AC_IP>',dnsrewrite=NOERROR;A;<HA_HOST_IP>
@@ -58,7 +58,14 @@ Replace `<AC_IP>` with your AC's IP address and `<HA_HOST_IP>` with your Home As
 ||www.samsungsmartappliance.com^$client='<AC_IP>',dnsrewrite=NOERROR;A;<HA_HOST_IP>
 ```
 
-*(Optional: some units also look up `time.nuri.net` for NTP clock sync; you can rewrite it to a local or public pool server such as `dnsrewrite=NOERROR;CNAME;pool.ntp.org`.)*
+Optional NTP rewrite for units that query `time.nuri.net` (keeps the AC's internal clock and the `device_clock` sensor in `climate_ip` synchronized):
+
+```text
+||time.nuri.net^$client='<AC_IP>',dnsrewrite=NOERROR;CNAME;pool.ntp.org
+```
+
+- Make sure your AC uses AdGuard Home as its DNS server (via your router's DHCP settings).
+- If the AC is configured as a *Persistent client* with custom settings (`Use global settings` disabled), verify that **Filtering** is enabled for that client so custom filtering rules are applied.
 
 ### Pi-hole (`Local DNS` -> `DNS Records`)
 
